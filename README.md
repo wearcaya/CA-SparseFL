@@ -1,105 +1,47 @@
-# CA-SparseFL - UrbCom Artifact
+# CA-SparseFL
 
-This repository contains the paper, code, real-data experiment, figures, and results for:
+Context-Aware Sparse Federated Learning for Energy-Efficient Urban Air-Quality Intelligence.
 
-**CA-SparseFL: Context-Aware Sparse Federated Learning for Energy-Efficient Urban Air-Quality Intelligence**
+This repository contains code and scripts used for the CA-SparseFL paper (experiments, models, and analysis). Large datasets and experiment outputs are intentionally excluded; see Data & Outputs below.
 
-## Current Paper Status
+## Requirements
+Create a Python virtual environment and install dependencies:
 
-- IEEE two-column paper: `paper/main.tex`
-- Modular structure: `paper/content/*.tex`
-- Compiled PDF: `paper/main.pdf`
-- Length: 8 pages
-- Dataset: Beijing Multi-Site Air Quality, 12 monitoring stations
-- Real-data evaluation: 6,000-hour continuous window per station
-- Ablations included: fairness, zone coverage, context utility, sparsity sensitivity
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
 
-## Main Commands
+(See `requirements.txt` for core packages: flwr, torch, numpy, pandas, matplotlib, pulp)
 
-From `code/`:
+## Quick start
+- Small reproducible run (uses included code and sample data if present):
+  python src/run_simulation.py
 
-```bash
-python real_experiment_ablation.py
-```
+- Real-data experiments (place dataset as described below):
+  python src/real_experiment_fast.py
+  python src/real_experiment_ablation.py
 
-This regenerates:
+- Pilot experiments:
+  python src/pilot_experiment_fast.py
 
-```text
-outputs_real_ablation/real_summary_results.csv
-outputs_real_ablation/real_final_results.csv
-outputs_real_ablation/real_round_metrics.csv
-outputs_real_ablation/real_ablation_results.csv
-outputs_real_ablation/real_sparsity_sensitivity.csv
-outputs_real_ablation/real_client_distribution_summary.csv
-```
+## Project layout
+- src/: main code and experiment scripts
+- data/, dataset/: input datasets (ignored by git)
+- outputs_*: experiment outputs (ignored)
+- docs/: paper-related documentation and reproduction notes
 
-It also updates the paper figures under:
+## Reproducibility notes
+- Large datasets are excluded from the repo. Add a small sample under `data/sample/` for reviewers if needed.
+- All experiment parameters are available near the top of each script (e.g., `NUM_ROUNDS`, `LOCAL_EPOCHS`).
+- To reproduce figures, run the real experiment scripts then run the plotting utilities in `src/utils/plotting.py`.
 
-```text
-paper/figures/
-```
+## Citation
+If you use CA-SparseFL, please cite:
 
-To compile the paper:
+CA-SparseFL: Context-Aware Sparse Federated Learning for Energy-Efficient Urban Air-Quality Intelligence.
 
-```bash
-cd ../paper
-pdflatex main.tex
-pdflatex main.tex
-```
+Contact: wearcaya <wearcaya@unap.edu.pe>
 
-## Dataset Placement
+## License
+MIT License — see LICENSE file.
 
-The experiment expects the real Beijing CSV files under:
-
-```text
-code/dataset/PRSA_Data_20130301-20170228/
-```
-
-Expected files include:
-
-```text
-PRSA_Data_Aotizhongxin_20130301-20170228.csv
-PRSA_Data_Changping_20130301-20170228.csv
-...
-PRSA_Data_Wanshouxigong_20130301-20170228.csv
-```
-
-The current package includes the extracted dataset files if the ZIP was generated after dataset integration.
-
-## Reproducibility Configuration
-
-The main experiment is controlled at the top of `real_experiment_ablation.py`:
-
-```python
-MAX_ROWS_PER_STATION = 6000
-WINDOW = 12
-K = 4
-ROUNDS = 25
-LOCAL_EPOCHS = 2
-```
-
-To run the full dataset, set:
-
-```python
-MAX_ROWS_PER_STATION = None
-```
-
-## Methods Evaluated
-
-Main comparison:
-
-- `random_dense`: random client selection, dense updates
-- `sparse_random`: random client selection, 50% sparse updates
-- `energy_only`: lowest-energy clients, 50% sparse updates
-- `ca_sparsefl`: proposed method, 50% sparse updates
-
-Ablations:
-
-- `ca_no_fairness`: removes recent-participation penalty
-- `ca_no_zones`: removes zone coverage
-- `ca_no_context`: removes utility/context terms
-- sparsity sensitivity: CA-SparseFL with rho = 1.0, 0.75, 0.5, 0.25
-
-## Notes
-
-The air-quality observations are real. The energy and solar-assisted battery profiles are simulated because the Beijing dataset does not include device-level telemetry. The paper states this explicitly.
