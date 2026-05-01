@@ -40,7 +40,7 @@ If you use CA-SparseFL, please cite:
 
 CA-SparseFL: Context-Aware Sparse Federated Learning for Energy-Efficient Urban Air-Quality Intelligence.
 
-Contact: wearcaya <wearcaya@unap.edu.pe>
+Contact: wearcaya <warcaya@unsa.edu.pe>
 
 ## License
 MIT License — see LICENSE file.
