@@ -1,15 +1,19 @@
-This repository is organized for inclusion with an academic paper.
+# CA-SparseFL
 
-Structure:
-- src/: source code and scripts
-- data/, dataset/: input data (kept out of git if large; see .gitignore)
-- outputs_*: experiment outputs (ignored)
-- models/: model definitions (moved into src/)
-- docs/: documentation and paper artifacts
+Repository for academic paper.
 
-How to run:
-- Create a Python virtualenv and install requirements (if any).
-- Run experiments from scripts in src/.
+## Structure
+- `src/`: code and scripts  
+- `data/`, `dataset/`: input data (large files excluded)  
+- `outputs_*`: experiment results (ignored)  
+- `models/`: model definitions (in `src/`)  
+- `docs/`: documentation and paper materials  
 
-Notes:
-- Large datasets and experiment outputs are excluded from version control by .gitignore. Add small sample data in data/ if needed for reproducibility.
+## Usage
+1. Create Python virtual environment  
+2. Install requirements  
+3. Run scripts in `src/`  
+
+## Notes
+- Large datasets and outputs excluded from version control  
+- Add small sample data in `data/` if needed  
